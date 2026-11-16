@@ -1,0 +1,71 @@
+/* HopeDox design tokens — taken from the mobile app design */
+:root {
+  /* Brand greens */
+  --green-900: #1c4a2a;
+  --green-800: #245a34;
+  --green-700: #2e6b3e;   /* primary buttons, active states */
+  --green-600: #3a7d4b;
+  --green-500: #4f9460;
+  --green-300: #a9cdb2;
+  --green-200: #cfe3d4;
+  --green-100: #e5f0e7;   /* care-plan card, chat bubbles */
+  --green-50:  #f1f7f2;
+  --leaf: #c8ce52;        /* logo accent */
+
+  --primary: var(--green-700);
+  --primary-hover: var(--green-800);
+  --primary-soft: var(--green-100);
+
+  /* Neutrals */
+  --bg: #f5f7f5;
+  --surface: #ffffff;
+  --surface-2: #f8faf8;
+  --border: #e2e8e3;
+  --border-strong: #cfd8d1;
+  --text: #1b2a21;
+  --text-2: #3c4a41;
+  --muted: #6b7a70;
+  --placeholder: #9aa69e;
+
+  /* Status / tags */
+  --purple: #7b57c4;  --purple-bg: #f1ebfb;
+  --blue: #2f6fd0;    --blue-bg: #e8f0fc;
+  --orange: #d97b12;  --orange-bg: #fdf1e2;
+  --sky: #2b7bb9;     --sky-bg: #e5f2fb;
+  --grey: #5e6b63;    --grey-bg: #eef1ef;
+  --red: #d94848;     --red-bg: #fdecec;
+  --pdf: #e2574c;
+  --star: #f5a623;
+  --online: #2fb35a;
+
+  /* Shape & depth */
+  --radius-sm: 8px;
+  --radius: 12px;
+  --radius-lg: 18px;
+  --radius-xl: 24px;
+  --shadow-xs: 0 1px 2px rgba(20, 45, 28, 0.06);
+  --shadow-sm: 0 2px 8px rgba(20, 45, 28, 0.06);
+  --shadow: 0 8px 24px rgba(20, 45, 28, 0.08);
+  --shadow-lg: 0 18px 48px rgba(20, 45, 28, 0.14);
+  --ring: 0 0 0 3px rgba(46, 107, 62, 0.22);
+
+  /* Layout */
+  --gutter: clamp(16px, 3.5vw, 40px);
+  --max-w: 1240px;
+  --topbar-h: 64px;
+  --sidebar-w: 256px;
+  --sidebar-w-collapsed: 84px;
+  --bottomnav-h: 64px;
+
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.8125rem;
+  --fs-base: 0.9375rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --fs-hero: clamp(2rem, 1.4rem + 3vw, 3.6rem);
+
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}

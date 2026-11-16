@@ -1,0 +1,22 @@
+.travel { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(16px, 2.5vw, 24px); align-items: start; margin-top: 4px; }
+.travel__list ul { display: flex; flex-direction: column; }
+.travel__list li + li { border-top: 1px solid var(--border); }
+.svc { display: flex; align-items: center; gap: 14px; width: 100%; padding: 16px 18px; border: 0; background: none; text-align: left; transition: background .12s; }
+.svc:hover { background: var(--green-50); }
+.svc strong { display: block; margin-bottom: 2px; }
+.svc .muted { display: block; }
+.svc__chev { color: var(--muted); flex: none; }
+.travel__list li:first-child .svc { border-radius: var(--radius-lg) var(--radius-lg) 0 0; }
+.travel__list li:last-child .svc { border-radius: 0 0 var(--radius-lg) var(--radius-lg); }
+
+.travel__banner { position: sticky; top: calc(var(--topbar-h) + 16px); border-radius: var(--radius-lg); overflow: hidden; min-height: 300px; display: flex; align-items: flex-end; box-shadow: var(--shadow-sm); }
+.travel__banner svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.travel__banner-copy { position: relative; padding: 24px; color: #fff; background: linear-gradient(0deg, rgba(10, 25, 30, .78), rgba(10, 25, 30, 0)); width: 100%; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.travel__banner-copy h2 { color: #fff; font-size: var(--fs-xl); }
+.travel__banner-copy p { opacity: .9; font-size: var(--fs-sm); margin-bottom: 8px; }
+
+
+@media (max-width: 899px) {
+  .travel { grid-template-columns: 1fr; }
+  .travel__banner { position: relative; top: 0; min-height: 200px; }
+}

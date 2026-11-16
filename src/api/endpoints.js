@@ -1,0 +1,105 @@
+/**
+ * Every backend route the web app calls, in one place.
+ * Paths are relative to API_BASE_URL (http://192.168.0.104:3009/api/v1).
+ */
+export const endpoints = {
+  auth: {
+    login: '/auth/login',
+    register: '/auth/register',
+    verifyRegistration: '/auth/verify-registration',
+    resendVerification: '/auth/resend-verification',
+    google: '/auth/google',
+    apple: '/auth/apple',
+    refresh: '/auth/refresh',
+    me: '/auth/me',
+    logout: '/auth/logout',
+    forgotPassword: '/auth/forgot-password',
+    resetPassword: '/auth/reset-password',
+  },
+  patient: {
+    dashboard: '/patient/dashboard',
+    profile: '/patient/profile',
+    photo: '/patient/profile/photo',
+    treatmentPlans: '/patient/treatment-plans',
+    favorites: '/patient/favorites/doctors',
+    favoriteDoctor: (id) => `/patient/favorites/doctors/${id}`,
+    notifications: '/patient/notifications',
+    notificationRead: (id) => `/patient/notifications/${id}/read`,
+    notificationsReadAll: '/patient/notifications/read-all',
+    notificationsBulkRead: '/patient/notifications/bulk-read',
+    healthDetails: '/patient/profile',
+    carePlan: '/patient/treatment-plans',
+  },
+  treatmentPlans: {
+    detail: (id) => `/treatment-plans/${id}`,
+  },
+  doctors: {
+    list: '/doctors',
+    detail: (id) => `/doctors/${id}`,
+    availability: (doctorId) => `/doctors/${doctorId}/availability`,
+    reviews: (doctorId) => `/doctors/${doctorId}/reviews`,
+    favorite: (id) => `/patient/favorites/doctors/${id}`,
+    slots: (id) => `/doctors/${id}/availability`,
+  },
+  specialties: {
+    list: '/specialties',
+    detail: (id) => `/specialties/${id}`,
+  },
+  hospitals: {
+    list: '/hospitals',
+    detail: (id) => `/hospitals/${id}`,
+    doctors: (hospitalId) => `/hospitals/${hospitalId}/doctors`,
+  },
+  appointments: {
+    list: '/appointments',
+    create: '/appointments',
+    availability: '/appointments/availability',
+    detail: (id) => `/appointments/${id}`,
+    reschedule: (id) => `/appointments/${id}/reschedule`,
+    cancel: (id) => `/appointments/${id}/cancel`,
+  },
+  consultations: {
+    detail: (id) => `/consultations/${id}`,
+    create: '/appointments',
+    mine: '/appointments',
+    cancel: (id) => `/appointments/${id}/cancel`,
+  },
+  medicalReports: {
+    list: '/medical-reports',
+    upload: '/medical-reports',
+    detail: (id) => `/medical-reports/${id}`,
+    file: (id) => `/medical-reports/${id}/file`,
+    share: (id) => `/medical-reports/${id}/share`,
+    shares: '/medical-reports/shares',
+    revokeShare: (id) => `/medical-reports/shares/${id}`,
+  },
+  reports: {
+    list: '/medical-reports',
+    upload: '/medical-reports',
+    detail: (id) => `/medical-reports/${id}`,
+    download: (id) => `/medical-reports/${id}/file`,
+    remove: (id) => `/medical-reports/${id}`,
+  },
+  travel: {
+    services: '/travel/services',
+    serviceDetail: (id) => `/travel/services/${id}`,
+    requests: '/travel/requests',
+    requestDetail: (id) => `/travel/requests/${id}`,
+    documents: (id) => `/travel/requests/${id}/documents`,
+  },
+  cases: {
+    list: '/cases',
+    create: '/cases',
+    detail: (id) => `/cases/${id}`,
+    messages: (id) => `/cases/${id}/messages`,
+    status: (id) => `/cases/${id}/status`,
+  },
+  care: {
+    coordinator: '/patient/profile',
+    messages: '/cases',
+  },
+  notifications: {
+    list: '/patient/notifications',
+    markRead: (id) => `/patient/notifications/${id}/read`,
+  },
+};
