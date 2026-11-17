@@ -1,32 +1,143 @@
-.dash__greet { margin-bottom: clamp(16px, 2.5vw, 28px); }
-.dash__greet h1 { font-size: var(--fs-2xl); font-weight: 700; margin: 2px 0 4px; text-transform: capitalize; }
+.dash__greet {
+  margin-bottom: clamp(16px, 2.5vw, 28px);
+}
 
-.dash__grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: clamp(16px, 2vw, 24px); align-items: start; }
-.dash__main, .dash__side { display: flex; flex-direction: column; gap: clamp(14px, 2vw, 20px); min-width: 0; }
+.dash__greet h1 {
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  margin: 2px 0 4px;
+  text-transform: capitalize;
+}
+
+.dash__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: clamp(16px, 2vw, 24px);
+  align-items: start;
+}
+
+.dash__main,
+.dash__side {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 2vw, 20px);
+  min-width: 0;
+}
 
 /* Care plan */
-.careplan { position: relative; display: flex; overflow: hidden; background: linear-gradient(120deg, var(--green-100), #f3f8f4); border-color: var(--green-200); }
-.careplan__body { flex: 1; min-width: 0; padding: clamp(18px, 2.5vw, 28px); position: relative; z-index: 1; }
-.careplan__eyebrow { font-size: var(--fs-sm); font-weight: 600; color: var(--text-2); }
-.careplan__title { font-size: var(--fs-xl); font-weight: 700; margin: 4px 0 22px; padding-right: 140px; }
-.careplan__track { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); max-width: 560px; }
-.careplan__track::before, .careplan__track::after { content: ''; position: absolute; top: 8px; left: 12.5%; height: 2px; }
-.careplan__track::before { right: 12.5%; background: var(--green-300); }
-.careplan__track::after { width: calc(75% * var(--p, 0)); background: var(--primary); }
-.careplan__step { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; }
-.careplan__dot { width: 18px; height: 18px; border-radius: 50%; background: var(--surface); border: 2px solid var(--green-300); }
-.careplan__step.is-done .careplan__dot { background: var(--primary); border-color: var(--primary); box-shadow: inset 0 0 0 3px var(--surface); }
-.careplan__step.is-current .careplan__dot { border-color: var(--primary); box-shadow: 0 0 0 4px rgba(46, 107, 62, .18); }
-.careplan__label { font-size: var(--fs-xs); font-weight: 600; color: var(--text-2); line-height: 1.3; }
-.careplan__label small { font-weight: 500; color: var(--muted); }
-.careplan__link { display: inline-flex; align-items: center; gap: 6px; margin-top: 20px; font-weight: 600; font-size: var(--fs-sm); }
-.careplan__art {
+.careplan {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(16px, 2.5vw, 24px);
+  padding: clamp(18px, 2.5vw, 28px);
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--green-100), #f3f8f4);
+  border-color: var(--green-200);
+}
+
+.careplan__body {
+  flex: 1;
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.careplan__eyebrow {
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+.careplan__title {
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  margin: 4px 0 22px;
+}
+
+.careplan__track {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  max-width: 560px;
+}
+
+.careplan__track::before,
+.careplan__track::after {
+  content: '';
   position: absolute;
-  right: 24px;
-  top: 50%;
-  transform: translateY(-50%);
-  width: 126px;
-  height: 126px;
+  top: 8px;
+  left: 12.5%;
+  height: 2px;
+}
+
+.careplan__track::before {
+  right: 12.5%;
+  background: var(--green-300);
+}
+
+.careplan__track::after {
+  width: calc(75% * var(--p, 0));
+  background: var(--primary);
+}
+
+.careplan__step {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+}
+
+.careplan__dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--surface);
+  border: 2px solid var(--green-300);
+}
+
+.careplan__step.is-done .careplan__dot {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: inset 0 0 0 3px var(--surface);
+}
+
+.careplan__step.is-current .careplan__dot {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(46, 107, 62, .18);
+}
+
+.careplan__label {
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--text-2);
+  line-height: 1.3;
+}
+
+.careplan__label small {
+  font-weight: 500;
+  color: var(--muted);
+}
+
+.careplan__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 20px;
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.careplan__art {
+  flex: 0 0 auto;
+  width: clamp(96px, 10vw, 126px);
+  height: clamp(96px, 10vw, 126px);
+  aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: #ffffff;
   border: 4px solid #ffffff;
@@ -37,6 +148,7 @@
   overflow: hidden;
   z-index: 2;
 }
+
 .careplan__doctor-img {
   width: 100%;
   height: 100%;
@@ -47,42 +159,202 @@
 }
 
 /* Quick actions */
-.actions { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.5vw, 16px); }
-.action { display: flex; align-items: flex-start; gap: 12px; padding: 16px; color: var(--text); text-decoration: none !important; transition: border-color .15s, box-shadow .15s, transform .15s; }
-.action:hover { border-color: var(--green-300); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
-.action strong { display: block; font-size: var(--fs-sm); }
-.action__text { display: block; font-size: var(--fs-xs); color: var(--muted); margin-top: 2px; }
+.actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(10px, 1.5vw, 16px);
+}
+
+.action {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px;
+  color: var(--text);
+  text-decoration: none !important;
+  transition: border-color .15s, box-shadow .15s, transform .15s;
+}
+
+.action:hover {
+  border-color: var(--green-300);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.action strong {
+  display: block;
+  font-size: var(--fs-sm);
+}
+
+.action__text {
+  display: block;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  margin-top: 2px;
+}
 
 /* Side panels */
-.help { display: flex; gap: 14px; align-items: flex-start; padding: 18px; background: linear-gradient(135deg, #f1f7f2, #fff); }
-.panel { padding: 16px 18px; }
-.panel__head { margin-bottom: 10px; }
-.panel__head h3 { font-size: var(--fs-md); }
-.mini-list { display: flex; flex-direction: column; }
-.mini-list li { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-top: 1px solid var(--border); }
-.mini-list li:first-child { border-top: 0; }
-.mini-list strong { display: block; font-size: var(--fs-sm); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mini-list .grow > span { display: block; }
+.help {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 18px;
+  background: linear-gradient(135deg, #f1f7f2, #fff);
+}
 
-@media (max-width: 1279px) { .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.panel {
+  padding: 16px 18px;
+}
+
+.panel__head {
+  margin-bottom: 10px;
+}
+
+.panel__head h3 {
+  font-size: var(--fs-md);
+}
+
+.mini-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.mini-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--border);
+}
+
+.mini-list li:first-child {
+  border-top: 0;
+}
+
+.mini-list strong {
+  display: block;
+  font-size: var(--fs-sm);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.mini-list .grow>span {
+  display: block;
+}
+
+@media (max-width: 1279px) {
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 1023px) {
-  .dash__grid { grid-template-columns: minmax(0, 1fr); }
-  .dash__side { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .dash__side .help { grid-column: 1 / -1; }
-  .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .dash__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dash__side {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dash__side .help {
+    grid-column: 1 / -1;
+  }
+
+  .actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
+
 @media (max-width: 767px) {
-  .actions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-  .action { padding: 12px; gap: 10px; }
-  .action .icon-bubble { width: 36px !important; height: 36px !important; font-size: 1.05rem; }
-  .action strong { font-size: 13px; line-height: 1.3; }
-  .dash__side { grid-template-columns: minmax(0, 1fr); }
-  .careplan__title { padding-right: 96px; }
-  .careplan__art { width: 84px; height: 84px; right: 14px; border-width: 3px; }
+  .actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .action {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .action .icon-bubble {
+    width: 36px !important;
+    height: 36px !important;
+    font-size: 1.05rem;
+  }
+
+  .action strong {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .dash__side {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Responsive Doctor Profile in Care Plan for Mobile */
+  .careplan {
+    flex-direction: column;
+    align-items: stretch;
+    padding: clamp(14px, 3.5vw, 18px);
+    gap: 0;
+  }
+
+  .careplan__art {
+    position: absolute;
+    top: clamp(14px, 3.5vw, 18px);
+    right: clamp(14px, 3.5vw, 18px);
+    width: clamp(54px, 14vw, 68px);
+    height: clamp(54px, 14vw, 68px);
+    border-width: 3px;
+    box-shadow: 0 4px 14px rgba(22, 60, 35, 0.12);
+  }
+
+  .careplan__eyebrow {
+    font-size: var(--fs-xs);
+  }
+
+  .careplan__title {
+    padding-right: calc(clamp(54px, 14vw, 68px) + 12px);
+    font-size: clamp(1.05rem, 4.2vw, 1.25rem);
+    margin: 2px 0 16px;
+    line-height: 1.25;
+  }
+
+  .careplan__track {
+    max-width: 100%;
+    margin-top: 4px;
+  }
+
+  .careplan__label {
+    font-size: 11px;
+    line-height: 1.2;
+  }
+
+  .careplan__label small {
+    font-size: 10px;
+  }
+
+  .careplan__link {
+    margin-top: 14px;
+    font-size: var(--fs-xs);
+  }
 }
-@media (max-width: 479px) {
-  .careplan__art { display: none; }
-  .careplan__title { padding-right: 0; }
+
+@media (max-width: 359px) {
+  .actions {
+    grid-template-columns: 1fr;
+  }
+
+  .action {
+    flex-direction: row;
+  }
 }
-@media (max-width: 359px) { .actions { grid-template-columns: 1fr; } .action { flex-direction: row; } }
-@media (orientation: landscape) and (max-height: 520px) { .actions { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+@media (orientation: landscape) and (max-height: 520px) {
+  .actions {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
