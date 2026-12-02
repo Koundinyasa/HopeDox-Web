@@ -4,7 +4,7 @@ import { Toaster } from 'react-hot-toast';
 import { AuthProvider } from './context/AuthContext';
 import AppLayout from './components/layout/AppLayout';
 import AuthLayout from './components/layout/AuthLayout';
-import { GuestOnly, RequireAuth } from './components/layout/Guards';
+import { GuestOnly, RequireAuth, RequireDoctor } from './components/layout/Guards';
 import { Loader } from './components/ui';
 
 // Pages are code-split so each screen loads only when visited.
@@ -21,6 +21,9 @@ const Reports = lazy(() => import('./pages/Reports'));
 const TravelSupport = lazy(() => import('./pages/TravelSupport'));
 const CareCoordinator = lazy(() => import('./pages/CareCoordinator'));
 const NotFound = lazy(() => import('./pages/NotFound'));
+
+// Doctor Portal Routes
+const DoctorRoutes = lazy(() => import('./portals/doctor/routes/DoctorRoutes'));
 
 export default function App() {
   return (
@@ -73,6 +76,16 @@ export default function App() {
               <Route path="/travel" element={<TravelSupport />} />
               <Route path="/care" element={<CareCoordinator />} />
             </Route>
+
+            {/* Doctor Portal Routes */}
+            <Route
+              path="/doctor/*"
+              element={
+                <RequireDoctor>
+                  <DoctorRoutes />
+                </RequireDoctor>
+              }
+            />
 
             <Route path="*" element={<NotFound />} />
           </Routes>

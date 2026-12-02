@@ -63,7 +63,22 @@ export default function Login() {
       });
       const name = user?.fullName || user?.name || 'there';
       toast.success(`Welcome back, ${name}!`);
-      navigate(redirect, { replace: true });
+
+      // Determine role-based destination
+      const isDoctor = user?.role === 'doctor';
+      const needsOnboarding =
+        isDoctor &&
+        (user?.onboardingStatus === 'PENDING' ||
+          user?.onboardingStatus === 'DRAFT' ||
+          (user?.onboardingStatus && user?.onboardingStatus !== 'COMPLETED'));
+      const defaultDest = isDoctor
+        ? needsOnboarding
+          ? '/doctor/profile'
+          : '/doctor/dashboard'
+        : '/dashboard';
+      const destination = redirect && redirect !== '/dashboard' ? redirect : defaultDest;
+
+      navigate(destination, { replace: true });
     } catch (err) {
       const msg = err.message || 'Invalid email or password. Please try again.';
       setError(msg);

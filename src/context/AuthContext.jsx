@@ -5,11 +5,21 @@ import { authService as legacyAuthService } from '../api/services';
 import { tokenStore } from '../api/tokenStore';
 import { apiClient, LOGOUT_EVENT } from '../services/api';
 import { getAppleCredentials, getGoogleIdToken } from '../api/socialAuth';
+import { doctorAuthService, isDoctorEmail } from '../portals/doctor/services/doctorAuthService';
+import { doctorProfileService } from '../portals/doctor/services/doctorProfileService';
+import { doctorTokenStore } from '../portals/doctor/services/doctorTokenStore';
+import doctorApiClient, { DOCTOR_LOGOUT_EVENT } from '../portals/doctor/services/doctorApi';
+import { mapDoctorProfile } from '../portals/doctor/utils/doctorMappers';
 
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => tokenStore.user);
+  const [user, setUser] = useState(() => {
+    if (doctorTokenStore.access && doctorTokenStore.user) {
+      return doctorTokenStore.user;
+    }
+    return tokenStore.user;
+  });
   const [isLoading, setIsLoading] = useState(false);
   const [ready, setReady] = useState(false);
 
@@ -60,6 +70,39 @@ export function AuthProvider({ children }) {
 
     let isMounted = true;
     async function initSession() {
+      // 1. Check isolated Doctor Portal session first
+      const doctorToken = doctorTokenStore.access;
+      if (doctorToken) {
+        doctorApiClient.defaults.headers.common.Authorization = `Bearer ${doctorToken}`;
+        const cachedDoctor = doctorTokenStore.user;
+        if (cachedDoctor && isMounted) {
+          setUser({ ...cachedDoctor, role: 'doctor' });
+        }
+        setIsLoading(true);
+        try {
+          const profileData = await doctorProfileService.getProfile();
+          const mapped = mapDoctorProfile(profileData);
+          if (isMounted && mapped) {
+            const merged = { ...cachedDoctor, ...mapped, role: 'doctor' };
+            doctorTokenStore.set({ user: merged });
+            setUser(merged);
+          }
+        } catch (err) {
+          if (isMounted && err?.status === 401) {
+            doctorTokenStore.clear();
+            delete doctorApiClient.defaults.headers.common.Authorization;
+            setUser(null);
+          }
+        } finally {
+          if (isMounted) {
+            setIsLoading(false);
+            setReady(true);
+          }
+        }
+        return;
+      }
+
+      // 2. Existing Patient Portal session lifecycle (unchanged)
       const token = tokenStore.access;
       if (!token) {
         if (isMounted) setReady(true);
@@ -120,10 +163,19 @@ export function AuthProvider({ children }) {
     const onLogout = () => {
       tokenStore.clear();
       delete apiClient.defaults.headers.common.Authorization;
-      setUser(null);
+      setUser((prev) => (prev?.role === 'doctor' ? prev : null));
+    };
+    const onDoctorLogout = () => {
+      doctorTokenStore.clear();
+      delete doctorApiClient.defaults.headers.common.Authorization;
+      setUser((prev) => (prev?.role === 'doctor' ? null : prev));
     };
     window.addEventListener(LOGOUT_EVENT, onLogout);
-    return () => window.removeEventListener(LOGOUT_EVENT, onLogout);
+    window.addEventListener(DOCTOR_LOGOUT_EVENT, onDoctorLogout);
+    return () => {
+      window.removeEventListener(LOGOUT_EVENT, onLogout);
+      window.removeEventListener(DOCTOR_LOGOUT_EVENT, onDoctorLogout);
+    };
   }, []);
 
   const login = useCallback(async (identifierOrPayload, password, deviceName = 'Web Browser') => {
@@ -132,6 +184,44 @@ export function AuthProvider({ children }) {
       const payload = typeof identifierOrPayload === 'object'
         ? identifierOrPayload
         : { identifier: identifierOrPayload, password, deviceName };
+
+      const cleanIdentifier = String(payload.identifier || '').trim();
+      const enteredPassword = String(payload.password || '');
+
+      // Doctor Portal Login Flow (isolated from Patient authentication)
+      if (isDoctorEmail(cleanIdentifier)) {
+        const authRes = await doctorAuthService.login({
+          identifier: cleanIdentifier,
+          password: enteredPassword,
+          deviceName: 'Doctor Portal Web',
+        });
+
+        let doctorProfile = authRes.user ? mapDoctorProfile(authRes.user) : null;
+        try {
+          const fetchedProfile = await doctorProfileService.getProfile();
+          if (fetchedProfile) {
+            doctorProfile = mapDoctorProfile(fetchedProfile);
+          }
+        } catch {
+          // Profile fetch may fail if onboarding is incomplete; preserve minimal doctor identity
+        }
+
+        const doctorUser = {
+          ...(doctorProfile || {}),
+          email: doctorProfile?.email || cleanIdentifier,
+          fullName: doctorProfile?.fullName || cleanIdentifier.split('@')[0],
+          name: doctorProfile?.fullName || cleanIdentifier.split('@')[0],
+          role: 'doctor',
+        };
+
+        doctorTokenStore.set({
+          sessionToken: authRes.sessionToken,
+          refreshToken: authRes.refreshToken,
+          user: doctorUser,
+        });
+        setUser(doctorUser);
+        return doctorUser;
+      }
 
       const res = await authService.login(payload);
 
@@ -179,13 +269,14 @@ export function AuthProvider({ children }) {
             ...patientData,
             fullName: resolvedName,
             full_name: resolvedName,
+            role: authData?.role || patientData?.role || 'patient',
           };
           tokenStore.set({ user: userData });
           setUser(userData);
         } catch (meErr) {
           console.error('Failed to fetch profile after login:', meErr);
           // Fallback minimal user object so state is authenticated
-          userData = { email: payload.identifier, fullName: payload.identifier.split('@')[0] };
+          userData = { email: payload.identifier, fullName: payload.identifier.split('@')[0], role: 'patient' };
           tokenStore.set({ user: userData });
           setUser(userData);
         }
@@ -194,6 +285,9 @@ export function AuthProvider({ children }) {
         if (resolvedName) {
           userData.fullName = resolvedName;
           userData.full_name = resolvedName;
+        }
+        if (!userData.role) {
+          userData.role = 'patient';
         }
         tokenStore.set({ user: userData });
         setUser(userData);
@@ -260,14 +354,18 @@ export function AuthProvider({ children }) {
   const logout = useCallback(async () => {
     setIsLoading(true);
     try {
-      await authService.logout().catch(() => true);
+      if (user?.role === 'doctor') {
+        await doctorAuthService.logout();
+      } else {
+        await authService.logout().catch(() => true);
+        tokenStore.clear();
+        delete apiClient.defaults.headers.common.Authorization;
+      }
     } finally {
-      tokenStore.clear();
-      delete apiClient.defaults.headers.common.Authorization;
       setUser(null);
       setIsLoading(false);
     }
-  }, []);
+  }, [user]);
 
   const forgotPassword = useCallback(async (emailOrPayload) => {
     const payload = typeof emailOrPayload === 'object' ? emailOrPayload : { email: emailOrPayload };
@@ -317,16 +415,24 @@ export function AuthProvider({ children }) {
         fullName: resolvedName,
         full_name: resolvedName,
       };
-      tokenStore.set({ user: updated });
+      if (updated.role === 'doctor') {
+        doctorTokenStore.set({ user: updated });
+      } else {
+        tokenStore.set({ user: updated });
+      }
       return updated;
     });
   }, []);
 
+  const isDoctor = user?.role === 'doctor';
+  const activeAccessToken = isDoctor ? doctorTokenStore.access : tokenStore.access;
+  const activeRefreshToken = isDoctor ? doctorTokenStore.refresh : tokenStore.refresh;
+
   const value = useMemo(() => ({
     user,
-    accessToken: tokenStore.access,
-    refreshToken: tokenStore.refresh,
-    isAuthenticated: Boolean(user && tokenStore.access),
+    accessToken: activeAccessToken,
+    refreshToken: activeRefreshToken,
+    isAuthenticated: Boolean(user && activeAccessToken),
     isLoading,
     ready,
     login,
@@ -339,7 +445,7 @@ export function AuthProvider({ children }) {
     loginWithGoogle,
     loginWithApple,
     updateUser,
-  }), [user, isLoading, ready, login, register, verifyRegistration, resendOtp, logout, forgotPassword, resetPassword, loginWithGoogle, loginWithApple, updateUser]);
+  }), [user, activeAccessToken, activeRefreshToken, isLoading, ready, login, register, verifyRegistration, resendOtp, logout, forgotPassword, resetPassword, loginWithGoogle, loginWithApple, updateUser]);
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }
