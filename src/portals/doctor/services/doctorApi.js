@@ -11,7 +11,7 @@ const env = (typeof import.meta !== 'undefined' && import.meta.env) || {};
  * http://192.168.0.251:3009/api/v1
  */
 export const DOCTOR_API_BASE_URL =
-  (env.VITE_DOCTOR_API_BASE_URL || 'http://192.168.0.251:3009/api/v1').replace(/\/+$/, '');
+  (env.VITE_DOCTOR_API_BASE_URL || 'https://api.hopedox.com/api/v1').replace(/\/+$/, '');
 
 export const doctorApiClient = axios.create({
   baseURL: DOCTOR_API_BASE_URL,
